@@ -5,7 +5,7 @@ const { desc } = require('drizzle-orm');
 const db = require('./db');
 const { transactions } = require('./schema');
 const payRoutes = require('./routes/pay');
-const { escapeHtml, basicAuth } = require('./middleware/security');
+const { escapeHtml } = require('./middleware/security');
 const { seedDemoUsers } = require('./services/users');
 
 seedDemoUsers();

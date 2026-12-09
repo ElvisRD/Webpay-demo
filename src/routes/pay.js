@@ -4,12 +4,8 @@ const { eq, desc } = require('drizzle-orm');
 const db = require('../db');
 const { transactions } = require('../schema');
 const { tx } = require('../services/transbank');
-const { basicAuth, rateLimit } = require('../middleware/security');
 
-const createLimiter = rateLimit();
-const returnLimiter = rateLimit();
-
-router.post('/create', createLimiter, async (req, res) => {
+router.post('/create', async (req, res) => {
   try {
     const amount = Number(req.body.amount || 1000);
     if (!Number.isInteger(amount) || amount <= 0) {
@@ -37,7 +33,7 @@ router.post('/create', createLimiter, async (req, res) => {
   }
 });
 
-router.all('/return', returnLimiter, async (req, res) => {
+router.all('/return', async (req, res) => {
   const tokenWs = (req.body && req.body.token_ws) || req.query.token_ws;
 
   if (!tokenWs) {
