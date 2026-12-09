@@ -9,8 +9,6 @@ const db = require('../src/db');
 const { transactions } = require('../src/schema');
 const { tx } = require('../src/services/transbank');
 
-const AUTH = 'Basic ' + Buffer.from('admin:test').toString('base64');
-
 const mockTx = {
   create: jest.fn(),
   commit: jest.fn(),

@@ -3,8 +3,6 @@ const app = require('../src/app');
 const db = require('../src/db');
 const { transactions } = require('../src/schema');
 
-const AUTH = 'Basic ' + Buffer.from('admin:test').toString('base64');
-
 beforeEach(() => {
   db.delete(transactions).run();
 });
