@@ -1,0 +1,40 @@
+{
+  "name": "webpay-api",
+  "version": "1.0.0",
+  "description": "Demo Webpay Plus (Transbank SDK) con Node/Express",
+  "main": "src/index.js",
+  "scripts": {
+    "dev": "concurrently -k -n css,app \"npm:css:watch\" \"npm:dev:server\"",
+    "dev:server": "nodemon src/index.js",
+    "prestart": "node scripts/build-css.js",
+    "start": "node src/index.js",
+    "postinstall": "node scripts/build-css.js",
+    "css:build": "tailwindcss -i ./src/assets/tailwind.css -o ./public/css/styles.css --minify",
+    "css:watch": "tailwindcss -i ./src/assets/tailwind.css -o ./public/css/styles.css --watch",
+    "db:generate": "drizzle-kit generate",
+    "db:push": "drizzle-kit push",
+    "db:studio": "drizzle-kit studio",
+    "test": "jest",
+    "test:watch": "jest --watch"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "better-sqlite3": "^12.6.2",
+    "dotenv": "^17.4.0",
+    "drizzle-orm": "^0.45.4",
+    "express": "^5.3.0",
+    "transbank-sdk": "^6.1.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "concurrently": "^10.1.0",
+    "drizzle-kit": "^0.31.11",
+    "jest": "^30.5.2",
+    "nodemon": "^3.1.14",
+    "supertest": "^7.3.2",
+    "tailwindcss": "^4.3.5"
+  }
+}
